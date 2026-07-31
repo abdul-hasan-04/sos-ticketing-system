@@ -1,0 +1,102 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+/* Tailwind v4 defaults `dark:` to the OS's prefers-color-scheme. Our toggle
+   sets a `.dark` class on <html> instead, so we have to opt in to the
+   class-based strategy explicitly — without this, dark:/light: styles
+   ignore the in-app toggle entirely and only ever follow the OS setting. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Space Grotesk", "Inter", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  /* Core palette */
+  --color-ink-950: #0b1119;
+  --color-ink-900: #0f1620;
+  --color-ink-800: #151f2c;
+  --color-ink-700: #1c2836;
+  --color-ink-600: #263344;
+  --color-ink-500: #3a4a5e;
+  --color-ink-400: #5c7086;
+  --color-ink-300: #8a9bad;
+  --color-ink-200: #b9c6d3;
+  --color-ink-100: #dde5ec;
+
+  --color-paper-50: #f7f9fb;
+  --color-paper-100: #eef2f5;
+  --color-paper-200: #e2e8ee;
+
+  /* SOS Children's Villages brand blue (was a placeholder green) */
+  --color-scrub-950: #062a3d;
+  --color-scrub-900: #073e58;
+  --color-scrub-700: #075e82;
+  --color-scrub-600: #0093d0;
+  --color-scrub-500: #17a8de;
+  --color-scrub-400: #4cc2ec;
+  --color-scrub-300: #86d7f2;
+  --color-scrub-100: #d6f1fb;
+  --color-scrub-50: #eef9fd;
+
+  --color-amber-600: #c77a1f;
+  --color-amber-500: #e0912f;
+  --color-amber-100: #fbe9d1;
+
+  --color-crit-600: #b0402a;
+  --color-crit-500: #c5432e;
+  --color-crit-100: #fadcd4;
+
+  --shadow-card: 0 1px 2px rgba(15, 22, 32, 0.04), 0 8px 24px -12px rgba(15, 22, 32, 0.12);
+}
+
+:root { color-scheme: light; }
+html.dark { color-scheme: dark; }
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-paper-50);
+  color: var(--color-ink-900);
+  -webkit-font-smoothing: antialiased;
+}
+html.dark body {
+  background-color: var(--color-ink-950);
+  color: var(--color-paper-100);
+}
+
+::selection { background-color: var(--color-scrub-300); color: var(--color-ink-950); }
+
+:focus-visible {
+  outline: 2px solid var(--color-scrub-500);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--color-ink-300); border-radius: 8px; }
+html.dark ::-webkit-scrollbar-thumb { background: var(--color-ink-600); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Pulse-line signature: an EKG trace used behind the ticket status timeline */
+@keyframes pulse-sweep {
+  0% { stroke-dashoffset: 240; }
+  100% { stroke-dashoffset: 0; }
+}
+.pulse-trace path {
+  stroke-dasharray: 240;
+  animation: pulse-sweep 1.8s ease-out forwards;
+}
+
+@keyframes ping-soft {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.55; transform: scale(1.6); }
+}
+.node-live { animation: ping-soft 1.6s ease-in-out infinite; }
